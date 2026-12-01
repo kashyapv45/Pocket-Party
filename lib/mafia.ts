@@ -53,6 +53,7 @@ export type MAction =
   | { type: "unvote"; id: string }
   | { type: "batchVote"; votes: Record<string, string> }
   | { type: "force" } // host: stop waiting (night or vote) when someone left for good
+  | { type: "abort" } // host: end this game now, everyone back to the room
   | { type: "next" };
 
 export const MIN_PLAYERS = 4;
@@ -286,6 +287,8 @@ export function reduceMafia(s: MState, a: MAction): MState {
     }
     case "force":
       return resolveVote(resolveNight(s, true), true);
+    case "abort":
+      return s.phase === "lobby" ? s : { ...newMafia(s.settings), players: s.players };
     case "next":
       return s.phase === "over" ? { ...newMafia(s.settings), players: s.players } : s;
   }

@@ -96,6 +96,7 @@ export default function RoomClient() {
   // Phone/browser back inside a room asks before leaving it.
   const [leaving, setLeaving] = useState(false);
   const leave = useBackGuard(joined && !!msg, () => setLeaving(true));
+  const [ending, setEnding] = useState(false); // host: end the Mafia game, everyone back to the room
 
   const screen = (() => {
   if (error === "nosetup" || status === "nosetup")
@@ -194,6 +195,15 @@ export default function RoomClient() {
     return (
       <>
         {banner}
+        {isHost && state.phase !== "lobby" && (
+          <button
+            type="button"
+            onClick={() => setEnding(true)}
+            className="fixed right-4 top-[max(1rem,env(safe-area-inset-top))] z-30 rounded-[var(--radius-sm)] border-[length:var(--bw)] border-edge bg-panel px-3 py-1.5 font-mono text-xs uppercase text-ink"
+          >
+            Back to room
+          </button>
+        )}
         {state.phase === "lobby" && isHost ? <MafiaLobby code={code} me={me} state={state} act={send} /> : <MafiaView state={state} me={me} isHost={isHost} act={send} />}
       </>
     );
@@ -216,6 +226,17 @@ export default function RoomClient() {
         confirmLabel="Leave"
         onConfirm={() => leave("/")}
         onCancel={() => setLeaving(false)}
+      />
+      <ConfirmSheet
+        open={ending}
+        title="End this game?"
+        body="Everyone goes back to the room with their seats kept. Anyone missing can join, then deal again."
+        confirmLabel="Back to room"
+        onConfirm={() => {
+          setEnding(false);
+          send({ type: "abort" });
+        }}
+        onCancel={() => setEnding(false)}
       />
     </>
   );

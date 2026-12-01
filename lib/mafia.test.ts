@@ -158,3 +158,15 @@ test("usePreliminaryAsFinal in mafia resolves town vote directly", () => {
   assert.equal(s.winner, "town");
 });
 
+
+test("host can end the game mid-round: everyone back to the room, players kept", () => {
+  let s = reduceMafia(newMafia(), { type: "settings", settings: { doctor: false } });
+  for (let i = 0; i < 5; i++) s = reduceMafia(s, { type: "join", id: `p${i}`, name: `P${i}` });
+  s = reduceMafia(s, { type: "start", seed: 7, hostId: "p0" });
+  s = reduceMafia(s, { type: "nightfall" });
+  s = reduceMafia(s, { type: "abort" });
+  assert.equal(s.phase, "lobby");
+  assert.equal(s.players.length, 5);
+  assert.deepEqual(s.roles, {});
+  assert.equal(s.settings.doctor, false);
+});
