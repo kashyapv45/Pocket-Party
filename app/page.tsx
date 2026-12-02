@@ -69,9 +69,21 @@ export default function PartyKit() {
       </Sleeve>
 
       <footer className="mt-auto text-center font-mono text-[11px] uppercase tracking-widest text-ink/60">
-        <p>
-          <Link href="/settings" className="underline">Settings</Link> · Free, no ads
-        </p>
+        <nav aria-label="Site" className="flex flex-wrap justify-center gap-2">
+          {[
+            ["/privacy", "Privacy Policy"],
+            ["/terms", "Terms of Use"],
+            ["/settings", "Settings"],
+          ].map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              className="panel inline-flex min-h-10 items-center rounded-full border-[length:var(--bw)] border-edge bg-panel px-4 font-bold shadow-[var(--btn-shadow)] transition active:translate-y-0.5"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
         <p className="mt-2 normal-case tracking-normal">© 2026 LunarBloom Games. All rights reserved.</p>
       </footer>
     </main>
