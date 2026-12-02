@@ -9,7 +9,7 @@ export const THEMES = [
     name: "Frosted Glass",
     blurb: "Translucent glass cards, soft ambient blur, luminous edges",
     swatch: ["#E8EFF9", "#A5B4FC", "#86EFAC", "#FDA4AF"],
-    noun: "glass card",
+    noun: "card",
     shape: "square",
     deal: "Deal the cards",
     back: "Back to the lobby",

@@ -5,6 +5,12 @@ import { hapticConfirm } from "@/lib/haptics";
 import { HostBatchVote, PlayerList, PreliminaryResults } from "./GameView";
 import { Button, Screen, Sleeve, Timer, VinylReveal } from "./ui";
 
+const ROLE_INDEX: Record<MRole, { rank: string; suit: string }> = {
+  mafia: { rank: "M", suit: "♠" },
+  doctor: { rank: "Dr", suit: "✚" },
+  detective: { rank: "Dt", suit: "◉" },
+  villager: { rank: "V", suit: "♣" },
+};
 const ROLE: Record<MRole, { name: string; blurb: string }> = {
   mafia: { name: "Mafia", blurb: "Each night, agree with your team on someone to eliminate. By day, blend in." },
   doctor: { name: "Doctor", blurb: "Each night, pick one player to save. You may save yourself." },
@@ -312,10 +318,12 @@ export function MafiaView({ state, me, isHost, act }: { state: MState; me: strin
         <VinylReveal
           color={color}
           alert={myRole === "mafia"}
+          index={ROLE_INDEX[myRole]}
           onReveal={() => act({ type: "revealed", id: me })}
           content={
             <>
-              <p className="font-serif text-2xl font-black uppercase leading-tight">{ROLE[myRole].name}</p>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] opacity-70">You are the</p>
+              <p className="font-serif text-3xl font-black uppercase leading-none">{ROLE[myRole].name}</p>
               <p className="max-w-[13rem] text-[11px] leading-snug">{ROLE[myRole].blurb}</p>
               {myRole === "mafia" && team.length > 0 && <p className="text-xs font-bold">Team: {team.map(name).join(", ")}</p>}
             </>
