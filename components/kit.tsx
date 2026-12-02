@@ -36,7 +36,7 @@ export function HeroObject({ size, label }: Props) {
           className="absolute inset-1.5 rounded-[8px] border border-white/80"
           style={{ backgroundImage: "repeating-linear-gradient(45deg, rgb(255 255 255/.2) 0 2px, transparent 2px 12px), repeating-linear-gradient(-45deg, rgb(255 255 255/.2) 0 2px, transparent 2px 12px)" }}
         />
-        <div className="relative grid place-items-center rounded-[50%] border-2 border-white bg-white/90 px-2 py-3 text-center text-[#1d2433]" style={{ width: w * 0.62 }}>
+        <div className="relative grid place-items-center rounded-[50%] border-2 border-white bg-white/90 px-1 py-3 text-center text-[#1d2433]" style={{ width: w * 0.78 }}>
           {label ?? <span className="font-serif text-2xl font-black">?</span>}
         </div>
       </div>
