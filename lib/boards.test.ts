@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { drop, newFour } from "./four.ts";
 import { legalMoves, moveChecker, newCheckers, type CheckersState, type Piece } from "./checkers.ts";
+import { HOME, TRACK, homeCell, newLudo, rollLudo, trackIndex } from "./ludo.ts";
 import { LADDERS, SNAKES, newSnakes, rollSnakes, squareXY } from "./snakes.ts";
 
 const play = <S,>(s: S, f: (s: S, m: number) => S, moves: number[]) => moves.reduce(f, s);
@@ -68,4 +69,34 @@ test("checkers: opening moves, forced capture, multi-jump, crowning, win", () =>
   b[5][2] = R(); b[4][3] = B();
   s = moveChecker({ board: b, turn: 1, chain: null, winner: 0 }, [5, 2], [3, 4]);
   assert.equal(s.winner, 1);
+});
+
+test("ludo: board geometry, leaving the yard, captures, safe squares, exact home, win", () => {
+  assert.equal(TRACK.length, 52);
+  assert.equal(new Set(TRACK.map(String)).size, 52);
+  // each colour's last track square sits right before its home lane
+  for (const c of [0, 1, 2, 3]) {
+    const [r, col] = TRACK[trackIndex(c, 50)];
+    const [hr, hc] = homeCell(c, 1);
+    assert.equal(Math.abs(r - hr) + Math.abs(col - hc), 1, `colour ${c}`);
+  }
+  let s = rollLudo(newLudo(2), 3); // no 6: nothing can leave, turn passes
+  assert.deepEqual([s.turn, s.phase], [1, "roll"]);
+  s = rollLudo(s, 6); // yellow: all four in the yard, auto-moves one out; 6 = roll again
+  assert.deepEqual([s.tokens[1].filter((p) => p === 0).length, s.turn, s.phase], [1, 1, "roll"]);
+  // capture: red at progress 1 (track 1), yellow lands there (yellow start 26; needs progress 27)
+  s = { ...s, tokens: [[1, -1, -1, -1], [22, -1, -1, -1]], turn: 1 };
+  s = rollLudo(s, 5); // two choices? only token 0 can move with a 5 → auto
+  assert.equal(trackIndex(2, 27), 1);
+  assert.deepEqual(s.tokens[0], [-1, -1, -1, -1]);
+  assert.equal(s.turn, 1); // capture rolls again
+  // safe square: red on its own start (track 0) can't be captured
+  s = { ...s, tokens: [[0, -1, -1, -1], [21, -1, -1, -1]], turn: 1, phase: "roll" };
+  s = rollLudo(s, 5);
+  assert.equal(s.tokens[0][0], 0);
+  // exact home + win
+  s = { ...s, tokens: [[HOME, HOME, HOME, 53], [5, -1, -1, -1]], turn: 0, phase: "roll" };
+  assert.equal(rollLudo(s, 4).tokens[0][3], 53); // overshoot: no move
+  s = rollLudo(s, 3);
+  assert.equal(s.winner, 0);
 });
