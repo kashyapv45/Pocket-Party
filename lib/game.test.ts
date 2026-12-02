@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { draw, reshuffle, type DeckStore } from "./deck.ts";
-import { DEFAULT_SETTINGS, newGame, reduce, type Action, type GameState } from "./game.ts";
+import { DEFAULT_SETTINGS, newGame, reduce, viewFor, type Action, type GameState } from "./game.ts";
 
 const secret = { word: "Espresso", category: "foods-drinks", categoryName: "Foods & Drinks" };
 
@@ -140,3 +140,14 @@ test("usePreliminaryAsFinal resolves round directly from preliminary votes", () 
 
 
 
+
+test("card mode: deal, then show the answer with no vote", () => {
+  let s = reduce(newGame(), { type: "settings", settings: { cardsOnly: true } });
+  for (let i = 0; i < 4; i++) s = reduce(s, { type: "join", id: `p${i}`, name: `P${i}` });
+  s = reduce(s, { type: "start", secret, now: 0, seed: 42 });
+  s = reduce(s, { type: "cardsUp" });
+  assert.equal(s.phase, "result");
+  assert.equal(s.outcome, null);
+  assert.equal(viewFor(s, "p1").state.round!.word, "Espresso"); // answer is public now
+  assert.equal(reduce(s, { type: "next" }).phase, "lobby");
+});

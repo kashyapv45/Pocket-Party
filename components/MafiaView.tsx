@@ -22,6 +22,10 @@ export function MafiaView({ state, me, isHost, act }: { state: MState; me: strin
   const team = Object.keys(state.roles).filter((id) => id !== me && state.roles[id] === "mafia");
   // Actions are built at tap time (e.g. the day timer's start time), not while rendering.
   const hostButton = (label: string, a: () => MAction) => isHost && <Button onClick={() => act(a())}>{label}</Button>;
+  // Card mode: the app only deals; the table runs night and votes out loud.
+  const dealActions = state.settings.cardsOnly
+    ? hostButton("Show all roles", () => ({ type: "cardsUp" }))
+    : hostButton(state.revealed.length < state.alive.length ? "Night falls anyway" : "Night falls", () => ({ type: "nightfall" }));
   const castList = (
     <Sleeve title="Cast & roles (Narrator)">
       <ul className="space-y-1.5 text-sm">
@@ -68,11 +72,11 @@ export function MafiaView({ state, me, isHost, act }: { state: MState; me: strin
         <Screen
           title="Narrator · Deal"
           kicker={`${state.revealed.length} / ${state.alive.length} have looked`}
-          actions={hostButton(state.revealed.length < state.alive.length ? "Night falls anyway" : "Night falls", () => ({ type: "nightfall" }))}
+          actions={dealActions}
         >
           <Sleeve dark>
             <p className="font-serif text-xl font-bold">You are the Narrator.</p>
-            <p className="text-sm opacity-80">Have every contestant check their role, then start Night 1.</p>
+            <p className="text-sm opacity-80">Have every contestant check their role, then {state.settings.cardsOnly ? "run the game out loud" : "start Night 1"}.</p>
           </Sleeve>
           {castList}
         </Screen>
@@ -303,7 +307,7 @@ export function MafiaView({ state, me, isHost, act }: { state: MState; me: strin
       <Screen
         title="Your role"
         kicker={`${state.revealed.length} / ${state.alive.length} have looked`}
-        actions={hostButton(state.revealed.length < state.alive.length ? "Night falls anyway" : "Night falls", () => ({ type: "nightfall" }))}
+        actions={dealActions}
       >
         <VinylReveal
           color={color}
@@ -508,7 +512,7 @@ export function MafiaView({ state, me, isHost, act }: { state: MState; me: strin
   }
 
   return (
-    <Screen title={state.winner === "town" ? "The town wins!" : "The Mafia wins!"} kicker="Game over" actions={hostButton("Back to the lobby", () => ({ type: "next" }))}>
+    <Screen title={!state.winner ? "Cards up" : state.winner === "town" ? "The town wins!" : "The Mafia wins!"} kicker="Game over" actions={hostButton("Back to the lobby", () => ({ type: "next" }))}>
       <Sleeve title="Who was who">
         <ul className="space-y-1">
           {state.players

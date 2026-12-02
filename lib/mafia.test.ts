@@ -170,3 +170,14 @@ test("host can end the game mid-round: everyone back to the room, players kept",
   assert.deepEqual(s.roles, {});
   assert.equal(s.settings.doctor, false);
 });
+
+test("card mode: deal, then show all roles with no night or vote", () => {
+  let s = reduceMafia(newMafia(), { type: "settings", settings: { cardsOnly: true, hostIsNarrator: false } });
+  for (let i = 0; i < 5; i++) s = reduceMafia(s, { type: "join", id: `p${i}`, name: `P${i}` });
+  s = reduceMafia(s, { type: "start", seed: 7 });
+  s = reduceMafia(s, { type: "cardsUp" });
+  assert.equal(s.phase, "over");
+  assert.equal(s.winner, null);
+  assert.equal(Object.keys(viewMafia(s, "p1").roles).length, 5); // everyone sees every role
+  assert.equal(reduceMafia(s, { type: "next" }).phase, "lobby");
+});

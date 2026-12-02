@@ -141,9 +141,21 @@ export default function PassAndPlay() {
     const next = s.players.find((p) => !s.revealed.includes(p.id));
     if (!next)
       return (
-        <Screen title="Everyone's in" actions={<Button onClick={() => dispatch({ type: "discuss", now: Date.now() })}>Start the discussion</Button>}>
+        <Screen
+          title="Everyone's in"
+          actions={
+            s.settings.cardsOnly ? (
+              <Button onClick={() => dispatch({ type: "cardsUp" })}>Show the answer</Button>
+            ) : (
+              <Button onClick={() => dispatch({ type: "discuss", now: Date.now() })}>Start the discussion</Button>
+            )
+          }
+        >
           <Sleeve>
-            <p>Put the phone in the middle. <b>{playerName(round.order[0])}</b> gives the first clue.</p>
+            <p>
+              Put the phone in the middle. <b>{playerName(round.order[0])}</b> gives the first clue.
+              {s.settings.cardsOnly && " Talk it out and vote out loud, then show the answer."}
+            </p>
           </Sleeve>
         </Screen>
       );

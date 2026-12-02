@@ -105,6 +105,7 @@ export function MafiaLobby({ code, me, state, act }: { code: string; me: string;
       </Sleeve>
       <Sleeve title="Settings">
         <div className="space-y-4">
+          <Toggle label="Cards only" hint="Just deal the roles. Run night and votes out loud, then show all roles." on={!!s.cardsOnly} onChange={(cardsOnly) => set({ cardsOnly })} />
           <Toggle
             label="Host is Narrator"
             hint="Host narrates and sees all roles instead of playing as a contestant"

@@ -4,7 +4,7 @@ import { shuffle } from "./deck.ts";
 export type MRole = "mafia" | "doctor" | "detective" | "villager";
 export type MPhase = "lobby" | "reveal" | "night" | "morning" | "day" | "preliminary" | "vote" | "verdict" | "over";
 export type MPlayer = { id: string; name: string; color: string; connected: boolean };
-export type MSettings = { mafia: number | null; doctor: boolean; detective: boolean; revealOnDeath: boolean; daySeconds: number; hostIsNarrator?: boolean; preliminaryVote?: boolean; allowRename?: boolean };
+export type MSettings = { mafia: number | null; doctor: boolean; detective: boolean; revealOnDeath: boolean; daySeconds: number; hostIsNarrator?: boolean; preliminaryVote?: boolean; allowRename?: boolean; cardsOnly?: boolean };
 export type Check = { target: string; mafia: boolean };
 export type NightReport = {
   died: string | null;
@@ -53,6 +53,7 @@ export type MAction =
   | { type: "unvote"; id: string }
   | { type: "batchVote"; votes: Record<string, string> }
   | { type: "force" } // host: stop waiting (night or vote) when someone left for good
+  | { type: "cardsUp" } // card mode: show everyone's role, no app night/vote
   | { type: "abort" } // host: end this game now, everyone back to the room
   | { type: "next" };
 
@@ -287,6 +288,8 @@ export function reduceMafia(s: MState, a: MAction): MState {
     }
     case "force":
       return resolveVote(resolveNight(s, true), true);
+    case "cardsUp":
+      return s.phase === "reveal" ? { ...s, phase: "over", winner: null } : s;
     case "abort":
       return s.phase === "lobby" ? s : { ...newMafia(s.settings), players: s.players };
     case "next":

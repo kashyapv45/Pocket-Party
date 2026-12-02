@@ -13,6 +13,7 @@ export type Settings = {
   turnSeconds: number;
   preliminaryVote?: boolean;
   allowRename?: boolean;
+  cardsOnly?: boolean; // just deal the cards: no timer or votes in the app, play it out loud
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -65,6 +66,7 @@ export type Action =
   | { type: "batchVote"; votes: Record<string, string> }
   | { type: "closeVote" } // host: count the votes cast so far (someone left for good)
   | { type: "abort" } // end the round early (back button), keep the players
+  | { type: "cardsUp" } // card mode: show the word and who was who, no vote
   | { type: "next" };
 
 export type Secret = { role: Role; word: string | null; category: string | null; desc?: string | null };
@@ -232,6 +234,8 @@ export function reduce(s: GameState, a: Action): GameState {
       return resolveIfDone(s, true);
     case "abort":
       return { ...s, phase: "lobby", round: null, revealed: [], preliminaryVotes: null, votes: {}, candidates: null, outcome: null, turn: 0, timerEnd: null };
+    case "cardsUp":
+      return s.phase === "reveal" || s.phase === "discuss" ? { ...s, phase: "result", outcome: null, timerEnd: null } : s;
     case "next":
       if (s.phase !== "result") return s;
       return { ...s, phase: "lobby", round: null, revealed: [], preliminaryVotes: null, votes: {}, candidates: null, outcome: null, turn: 0, timerEnd: null };

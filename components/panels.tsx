@@ -16,6 +16,14 @@ export function SettingsPanel({ settings, players, onChange }: { settings: Setti
           onChange={(auto) => onChange({ imposters: auto ? null : imposterCount(settings, n) })}
         />
         {settings.imposters != null && <Stepper label="Imposters" value={Math.min(settings.imposters, max)} min={1} max={max} onChange={(v) => onChange({ imposters: v })} />}
+        <Toggle
+          label="Cards only"
+          hint="Just deal the cards. Discuss and vote out loud, then show the answer."
+          on={!!settings.cardsOnly}
+          onChange={(cardsOnly) => onChange({ cardsOnly })}
+        />
+        {!settings.cardsOnly && (
+        <>
         <div className="space-y-2">
           <p className="font-bold">Timer</p>
           <Rocker
@@ -39,6 +47,8 @@ export function SettingsPanel({ settings, players, onChange }: { settings: Setti
           on={!!settings.preliminaryVote}
           onChange={(preliminaryVote) => onChange({ preliminaryVote })}
         />
+        </>
+        )}
         <Toggle
           label="Allow players to rename"
           hint="Players can change their own name in the lobby"
@@ -84,10 +94,11 @@ export function CratePicker({ selected, onChange, deck }: { selected: string[]; 
 // Who won the round, the word, and who was who.
 export function ResultView({ state }: { state: GameState }) {
   const { round, outcome } = state;
-  if (!round || !outcome) return null;
+  if (!round) return null;
   const name = (id: string | null) => state.players.find((p) => p.id === id)?.name ?? "?";
-  const headline =
-    outcome.winner === "crew"
+  const headline = !outcome
+    ? "Cards up! Did you catch them?"
+    : outcome.winner === "crew"
       ? `${name(outcome.eliminated)} was the imposter. Crew wins!`
       : outcome.eliminated
         ? `${name(outcome.eliminated)} was crew. Imposters win!`

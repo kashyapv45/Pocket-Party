@@ -227,11 +227,19 @@ export function GameView({ state, secret, me, isHost, act }: { state: GameState;
       <Screen
         title="Your record"
         kicker={`${state.revealed.length} / ${round.order.length} have looked`}
-        actions={isHost && <Button onClick={() => act({ type: "discuss", now: Date.now() })}>{state.revealed.length < round.order.length ? "Start discussion anyway" : "Start the discussion"}</Button>}
+        actions={
+          isHost &&
+          (state.settings.cardsOnly ? (
+            <Button onClick={() => act({ type: "cardsUp" })}>Show the answer</Button>
+          ) : (
+            <Button onClick={() => act({ type: "discuss", now: Date.now() })}>{state.revealed.length < round.order.length ? "Start discussion anyway" : "Start the discussion"}</Button>
+          ))
+        }
       >
         <VinylReveal secret={secret} color={color} onReveal={() => act({ type: "revealed", id: me })} />
         <p className="text-center text-sm">
           <b>{name(round.order[0])}</b> gives the first clue.
+          {state.settings.cardsOnly && " Talk it out and vote out loud."}
         </p>
       </Screen>
     );
