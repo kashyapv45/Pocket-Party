@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { drop, newFour } from "./four.ts";
+import { legalMoves, moveChecker, newCheckers, type CheckersState, type Piece } from "./checkers.ts";
 import { LADDERS, SNAKES, newSnakes, rollSnakes, squareXY } from "./snakes.ts";
 
 const play = <S,>(s: S, f: (s: S, m: number) => S, moves: number[]) => moves.reduce(f, s);
@@ -37,4 +38,34 @@ test("snakes & ladders: ladders, snakes, exact finish, six rolls again", () => {
   assert.equal(rollSnakes(s, 3), s);
   // board corners: 1 bottom-left, 10 bottom-right, 11 above 10, 100 top-left
   assert.deepEqual([squareXY(1), squareXY(10), squareXY(11), squareXY(100)], [[0.5, 9.5], [9.5, 9.5], [9.5, 8.5], [0.5, 0.5]]);
+});
+
+test("checkers: opening moves, forced capture, multi-jump, crowning, win", () => {
+  const start = newCheckers();
+  assert.equal(legalMoves(start).length, 7); // red's front row: 7 simple moves
+  const empty = (): CheckersState["board"] => Array.from({ length: 8 }, () => Array<Piece | null>(8).fill(null));
+  const R = (king = false): Piece => ({ p: 1, king });
+  const B = (king = false): Piece => ({ p: 2, king });
+  // forced capture + double jump: red (6,1) jumps (5,2) then (3,4)
+  let b = empty();
+  b[6][1] = R(); b[5][2] = B(); b[3][4] = B(); b[0][7] = B();
+  let s: CheckersState = { board: b, turn: 1, chain: null, winner: 0 };
+  assert.ok(legalMoves(s).every((m) => m.capture));
+  s = moveChecker(s, [6, 1], [4, 3]);
+  assert.deepEqual([s.turn, s.chain], [1, [4, 3]]); // must keep jumping
+  s = moveChecker(s, [4, 3], [2, 5]);
+  assert.equal(s.board[5][2], null);
+  assert.equal(s.board[3][4], null);
+  assert.equal(s.turn, 2);
+  // crowning ends the turn even if another jump would be possible
+  b = empty();
+  b[2][1] = R(); b[1][2] = B(); b[1][4] = B(); b[7][0] = B();
+  s = moveChecker({ board: b, turn: 1, chain: null, winner: 0 }, [2, 1], [0, 3]);
+  assert.equal(s.board[0][3]!.king, true);
+  assert.equal(s.chain, null);
+  // taking the last piece wins
+  b = empty();
+  b[5][2] = R(); b[4][3] = B();
+  s = moveChecker({ board: b, turn: 1, chain: null, winner: 0 }, [5, 2], [3, 4]);
+  assert.equal(s.winner, 1);
 });
