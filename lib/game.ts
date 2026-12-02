@@ -74,6 +74,20 @@ export type Secret = { role: Role; word: string | null; category: string | null;
 export const COLORS = ["#FFB7B2", "#B5EAD7", "#C7CEEA", "#FFDAC1", "#E2F0CB", "#B5D8FA", "#F3C4FB", "#FFE5A3", "#FDE2E4", "#A2E8DD", "#D8B4E2", "#B5E2FA"];
 export const MAX_PLAYERS = 16;
 
+// Names are unique in a room (ignoring case): nameTaken says if someone else already has it,
+// uniqueName numbers a newcomer's name ("Sam 2") when it clashes.
+const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+export const nameTaken = (players: { id: string; name: string }[], name: string, selfId?: string) =>
+  players.some((p) => p.id !== selfId && sameName(p.name, name));
+export function uniqueName(players: { id: string; name: string }[], name: string, selfId?: string) {
+  if (!nameTaken(players, name, selfId)) return name;
+  for (let n = 2; ; n++) {
+    const tag = ` ${n}`;
+    const candidate = name.slice(0, 20 - tag.length) + tag;
+    if (!nameTaken(players, candidate, selfId)) return candidate;
+  }
+}
+
 export function newGame(settings: Settings = DEFAULT_SETTINGS): GameState {
   return {
     phase: "lobby", players: [], settings, round: null, revealed: [], preliminaryVotes: null, votes: {}, candidates: null,
@@ -131,7 +145,7 @@ function resolveIfDone(s: GameState, force = false): GameState {
 export function reduce(s: GameState, a: Action): GameState {
   switch (a.type) {
     case "join": {
-      const name = a.name.trim().slice(0, 20) || "Player";
+      const name = uniqueName(s.players, a.name.trim().slice(0, 20) || "Player", a.id);
       if (s.players.some((p) => p.id === a.id))
         return { ...s, players: s.players.map((p) => (p.id === a.id ? { ...p, connected: true } : p)) };
       if (s.players.length >= MAX_PLAYERS) return s; // late joiners sit out until the next deal
@@ -140,7 +154,7 @@ export function reduce(s: GameState, a: Action): GameState {
     }
     case "rename": {
       const name = a.name.trim().slice(0, 20);
-      if (!name) return s;
+      if (!name || nameTaken(s.players, name, a.id)) return s;
       return { ...s, players: s.players.map((p) => (p.id === a.id ? { ...p, name } : p)) };
     }
     case "leave":

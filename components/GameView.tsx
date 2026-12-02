@@ -24,8 +24,10 @@ export function PlayerList({
 }) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editName, setEditName] = useState("");
+  const [taken, setTaken] = useState(false);
   return (
     <ul className="space-y-2">
+      {taken && <li className="text-sm font-bold text-crimson">That name is taken in this room. Pick another.</li>}
       {players.map((p) => (
         <li key={p.id} className="flex items-center gap-2">
           <span className="h-4 w-4 shrink-0 rounded-full border-[length:var(--bw)] border-edge" style={{ background: p.color }} />
@@ -35,6 +37,8 @@ export function PlayerList({
               onSubmit={(e) => {
                 e.preventDefault();
                 const trimmed = editName.trim();
+                if (players.some((o) => o.id !== p.id && o.name.trim().toLowerCase() === trimmed.toLowerCase())) return setTaken(true);
+                setTaken(false);
                 if (trimmed) onRename(p.id, trimmed);
                 setEditingId(null);
               }}

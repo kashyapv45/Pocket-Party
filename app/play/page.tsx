@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useReducer, useState } from "react";
 import { CratePicker, ResultView, SettingsPanel } from "@/components/panels";
 import { Button, ConfirmSheet, Screen, Sleeve, Timer, VinylReveal } from "@/components/ui";
-import { newGame, reduce, secretFor } from "@/lib/game";
+import { nameTaken, newGame, reduce, secretFor } from "@/lib/game";
 import { useBackGuard } from "@/lib/useBackGuard";
 import { useTheme } from "@/lib/theme";
 import { useWakeLock } from "@/lib/useWakeLock";
@@ -40,6 +40,8 @@ export default function PassAndPlay() {
   if (s.phase === "lobby") {
     const addPlayer = () => {
       if (!name.trim()) return;
+      if (nameTaken(s.players, name)) return setError(`${name.trim()} is already playing. Pick another name.`);
+      setError("");
       dispatch({ type: "join", id: crypto.randomUUID(), name });
       setName("");
     };
@@ -66,6 +68,8 @@ export default function PassAndPlay() {
                     className="flex flex-1 items-center gap-1.5"
                     onSubmit={(e) => {
                       e.preventDefault();
+                      if (nameTaken(s.players, editName, p.id)) return setError(`${editName.trim()} is already playing. Pick another name.`);
+                      setError("");
                       if (editName.trim()) dispatch({ type: "rename", id: p.id, name: editName });
                       setEditingId(null);
                     }}

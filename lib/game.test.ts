@@ -151,3 +151,13 @@ test("card mode: deal, then show the answer with no vote", () => {
   assert.equal(viewFor(s, "p1").state.round!.word, "Espresso"); // answer is public now
   assert.equal(reduce(s, { type: "next" }).phase, "lobby");
 });
+
+test("names are unique in a room: joiners get numbered, renames to a taken name are refused", () => {
+  let s = reduce(newGame(), { type: "join", id: "a", name: "Sam" });
+  s = reduce(s, { type: "join", id: "b", name: "sam" });
+  s = reduce(s, { type: "join", id: "c", name: "Sam" });
+  assert.deepEqual(s.players.map((p) => p.name), ["Sam", "sam 2", "Sam 3"]);
+  assert.equal(reduce(s, { type: "rename", id: "c", name: "SAM" }).players[2].name, "Sam 3");
+  assert.equal(reduce(s, { type: "rename", id: "a", name: "Sam" }).players[0].name, "Sam"); // own name is fine
+  assert.equal(reduce(s, { type: "join", id: "a", name: "Sam" }).players[0].name, "Sam"); // rejoin keeps it
+});

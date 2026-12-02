@@ -181,3 +181,10 @@ test("card mode: deal, then show all roles with no night or vote", () => {
   assert.equal(Object.keys(viewMafia(s, "p1").roles).length, 5); // everyone sees every role
   assert.equal(reduceMafia(s, { type: "next" }).phase, "lobby");
 });
+
+test("mafia names are unique in a room", () => {
+  let s = reduceMafia(newMafia(), { type: "join", id: "a", name: "Kim" });
+  s = reduceMafia(s, { type: "join", id: "b", name: "Kim" });
+  assert.equal(s.players[1].name, "Kim 2");
+  assert.equal(reduceMafia(s, { type: "rename", id: "b", name: "kim" }).players[1].name, "Kim 2");
+});

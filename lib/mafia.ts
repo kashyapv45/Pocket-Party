@@ -1,5 +1,6 @@
 // Pure Mafia rules. The PartyKit room server runs this; phones only see their own redacted view.
 import { shuffle } from "./deck.ts";
+import { nameTaken, uniqueName } from "./game.ts";
 
 export type MRole = "mafia" | "doctor" | "detective" | "villager";
 export type MPhase = "lobby" | "reveal" | "night" | "morning" | "day" | "preliminary" | "vote" | "verdict" | "over";
@@ -162,14 +163,14 @@ function resolveVote(s: MState, force = false): MState {
 export function reduceMafia(s: MState, a: MAction): MState {
   switch (a.type) {
     case "join": {
-      const name = a.name.trim().slice(0, 20) || "Player";
+      const name = uniqueName(s.players, a.name.trim().slice(0, 20) || "Player", a.id);
       if (s.players.some((p) => p.id === a.id)) return { ...s, players: s.players.map((p) => (p.id === a.id ? { ...p, connected: true } : p)) };
       if (s.players.length >= MAX_PLAYERS) return s; // late joiners sit out until the next game
       return { ...s, players: [...s.players, { id: a.id, name, color: COLORS[s.players.length % COLORS.length], connected: true }] };
     }
     case "rename": {
       const name = a.name.trim().slice(0, 20);
-      if (!name) return s;
+      if (!name || nameTaken(s.players, name, a.id)) return s;
       return { ...s, players: s.players.map((p) => (p.id === a.id ? { ...p, name } : p)) };
     }
     case "connected":
