@@ -9,10 +9,10 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" }
 const fonts = [serif, sans, mono].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
-  title: "Guess the Imposter",
-  description: "A pass-and-play party game: find the imposter who doesn't know the secret word.",
+  title: "Pocket Party",
+  description: "Party and board games on your phones: Guess the Imposter, Mafia, Ludo, Checkers and more. Free, by LunarBloom Games.",
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
-  appleWebApp: { capable: true, title: "Imposter", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Pocket Party", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

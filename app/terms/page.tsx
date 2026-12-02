@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Screen, Sleeve } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Terms · Party Kit" };
+export const metadata: Metadata = { title: "Terms · Pocket Party" };
 
 export default function Terms() {
   return (
     <Screen title="Terms of Use" kicker="Last updated 1 December 2026">
-      <Link href="/" className="font-mono text-xs underline">← Party Kit</Link>
-      <Sleeve title="Using Party Kit">
+      <Link href="/" className="font-mono text-xs underline">← Pocket Party</Link>
+      <Sleeve title="Using Pocket Party">
         <p className="text-sm">
-          Party Kit is a free party-game website by LunarBloom Games. By using it you agree to these terms. If you don&apos;t agree, please don&apos;t use the site.
+          Pocket Party is a free party and board game website by LunarBloom Games. By using it you agree to these terms. If you don&apos;t agree, please don&apos;t use the site.
         </p>
       </Sleeve>
       <Sleeve title="Play nice">
@@ -27,7 +27,7 @@ export default function Terms() {
       </Sleeve>
       <Sleeve title="No guarantees">
         <p className="text-sm">
-          Party Kit is provided &quot;as is&quot;. We do our best to keep it running, but we can&apos;t promise it will always be available, error-free, or that an online room won&apos;t drop. To the extent the law
+          Pocket Party is provided &quot;as is&quot;. We do our best to keep it running, but we can&apos;t promise it will always be available, error-free, or that an online room won&apos;t drop. To the extent the law
           allows, LunarBloom Games isn&apos;t liable for any loss arising from using the site.
         </p>
       </Sleeve>

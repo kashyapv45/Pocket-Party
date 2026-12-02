@@ -1,4 +1,4 @@
-// Pure Mafia rules. The PartyKit room server runs this; phones only see their own redacted view.
+// Pure Mafia rules. The host phone runs this; phones only see their own redacted view.
 import { shuffle } from "./deck.ts";
 import { nameTaken, uniqueName } from "./game.ts";
 

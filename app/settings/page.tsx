@@ -7,8 +7,8 @@ import { THEMES, useTheme } from "@/lib/theme";
 export default function Settings() {
   const [theme, setTheme] = useTheme();
   return (
-    <Screen title="Settings" kicker="Party Kit">
-      <Link href="/" className="font-mono text-xs underline">← Party Kit</Link>
+    <Screen title="Settings" kicker="Pocket Party">
+      <Link href="/" className="font-mono text-xs underline">← Pocket Party</Link>
       <div className="flex justify-center py-1">
         <HeroObject size={140} />
       </div>

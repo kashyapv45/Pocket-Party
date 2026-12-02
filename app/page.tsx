@@ -29,9 +29,9 @@ export default function PartyKit() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-5 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] md:max-w-3xl">
       <header className="flex flex-col items-center pt-2 text-center">
-        <HeroObject size={150} label={<span className="font-serif text-[11px] font-black leading-[1.1]">PARTY<br />KIT</span>} />
+        <HeroObject size={150} label={<span className="font-serif text-[11px] font-black leading-[1.1]">POCKET<br />PARTY</span>} />
         <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.3em] text-ink/70">Game night · on your phones</p>
-        <h1 className="font-serif text-4xl font-black leading-none">Party Kit</h1>
+        <h1 className="font-serif text-4xl font-black leading-none">Pocket Party</h1>
       </header>
 
       <section aria-label="Games" className="grid gap-4 md:grid-cols-2">

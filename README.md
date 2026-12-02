@@ -1,6 +1,6 @@
 Live Demo: https://guesstheimposterbykash.vercel.app/
 
-# Party Kit
+# Pocket Party
 
 Party games for one table, on phones:
 

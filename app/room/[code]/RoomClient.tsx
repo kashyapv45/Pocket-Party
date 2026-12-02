@@ -101,11 +101,11 @@ export default function RoomClient() {
   const screen = (() => {
   if (error === "nosetup" || status === "nosetup")
     return (
-      <Screen title="Online play isn't set up" kicker="Party Kit">
+      <Screen title="Online play isn't set up" kicker="Pocket Party">
         <Sleeve>
           <p>This site has no Ably key yet. Add <b>ABLY_API_KEY</b> in Vercel → Settings → Environment Variables, then redeploy.</p>
         </Sleeve>
-        <Link href="/" className="font-mono text-xs underline">← Party Kit</Link>
+        <Link href="/" className="font-mono text-xs underline">← Pocket Party</Link>
       </Screen>
     );
 
@@ -139,7 +139,7 @@ export default function RoomClient() {
         <Sleeve title="Your name">
           <input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} placeholder="Your name" aria-label="Your name" className="w-full rounded-[var(--radius-sm)] border-[length:var(--bw)] border-edge bg-field px-3 py-3 text-lg" />
         </Sleeve>
-        <Link href="/" className="font-mono text-xs underline">← Party Kit</Link>
+        <Link href="/" className="font-mono text-xs underline">← Pocket Party</Link>
       </Screen>
     );
 
@@ -149,7 +149,7 @@ export default function RoomClient() {
         <Sleeve>
           <p>The host removed you from this room.</p>
         </Sleeve>
-        <Link href="/" className="font-mono text-xs underline">← Party Kit</Link>
+        <Link href="/" className="font-mono text-xs underline">← Pocket Party</Link>
       </Screen>
     );
 
@@ -159,7 +159,7 @@ export default function RoomClient() {
         <Sleeve>
           <p>Nobody is hosting this code right now. Check the code with your host, and make sure their room screen is open.</p>
         </Sleeve>
-        <Link href="/" className="font-mono text-xs underline">← Party Kit</Link>
+        <Link href="/" className="font-mono text-xs underline">← Pocket Party</Link>
       </Screen>
     );
 
@@ -171,7 +171,7 @@ export default function RoomClient() {
             {status === "waiting" ? "Waiting for the host…" : status === "offline" ? "Connection lost. Reconnecting…" : "Opening the room…"}
           </p>
           <Link href="/" className="font-mono text-xs underline opacity-70 hover:opacity-100">
-            ← Party Kit
+            ← Pocket Party
           </Link>
         </div>
       </Screen>

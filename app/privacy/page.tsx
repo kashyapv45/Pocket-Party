@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Screen, Sleeve } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Privacy · Party Kit" };
+export const metadata: Metadata = { title: "Privacy · Pocket Party" };
 
 export default function Privacy() {
   return (
     <Screen title="Privacy" kicker="Last updated 1 December 2026">
-      <Link href="/" className="font-mono text-xs underline">← Party Kit</Link>
+      <Link href="/" className="font-mono text-xs underline">← Pocket Party</Link>
       <Sleeve title="The short version">
         <p className="text-sm">
-          Party Kit has no accounts, no ads, no analytics and no tracking cookies. We don&apos;t sell or share your data. The only thing you type in is a player name.
+          Pocket Party has no accounts, no ads, no analytics and no tracking cookies. We don&apos;t sell or share your data. The only thing you type in is a player name.
         </p>
       </Sleeve>
       <Sleeve title="What stays on your device">
@@ -36,7 +36,7 @@ export default function Privacy() {
         </p>
       </Sleeve>
       <Sleeve title="Children">
-        <p className="text-sm">Party Kit isn&apos;t aimed at children under 13 and doesn&apos;t knowingly collect personal information from them.</p>
+        <p className="text-sm">Pocket Party isn&apos;t aimed at children under 13 and doesn&apos;t knowingly collect personal information from them.</p>
       </Sleeve>
       <Sleeve title="Changes">
         <p className="text-sm">If this policy changes, we&apos;ll update this page and the date above.</p>

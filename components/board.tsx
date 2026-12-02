@@ -66,7 +66,7 @@ export function BoardGame({
   if (!game)
     return (
       <Screen title={title} kicker="Board game · Pass & Play" actions={<Button onClick={() => setGame(1)}>Start game</Button>}>
-        <Link href="/" className="font-mono text-xs underline">← Party Kit</Link>
+        <Link href="/" className="font-mono text-xs underline">← Pocket Party</Link>
         <Sleeve title="How to play">
           <p className="text-sm">{rules}</p>
         </Sleeve>
