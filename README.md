@@ -8,6 +8,12 @@ Party games for one table, on phones:
 |---|---|---|
 | **Guess the Imposter** | 3–16 | Everyone gets the same secret word except the imposter. One-word clues, then vote. Pass & Play on one phone, or online with a room code. Crew see a one-line description of their word. |
 | **Mafia** | 4–16 | Secret roles (Mafia, Doctor, Detective, Villagers). Night actions in secret on each phone, morning news, day discussion and vote. Online with a room code; the app is the moderator. |
+| **Ludo** | 2–4 | Board game, Pass & Play. Roll a 6 to leave the yard, captures send rivals home, star and start squares are safe. |
+| **Snakes & Ladders** | 2–6 | Board game, Pass & Play. Own board layout; land exactly on 100; a 6 rolls again. |
+| **Four in a Row** | 2 | Board game, Pass & Play. Drop discs, line up four. |
+| **Checkers** | 2 | Board game, Pass & Play. Forced captures, multi-jumps, kings. |
+
+Board games are Pass & Play only for now; their online buttons say "Coming soon". Rules live in `lib/{ludo,snakes,four,checkers}.ts` (tested in `lib/boards.test.ts`), pages in `app/board/*`.
 
 Online rooms run on **Ably** (realtime WebSockets, free tier). The host's phone runs the game and sends every player only their own view over a private channel. A small Vercel route (`/api/ably`) hands out locked-down Ably passes: guests can only write to the room and read their own channel, and the room code is derived from the host's secret so nobody else can run that room. Phones reconnect on their own; a host refresh restores the room.
 
@@ -16,7 +22,7 @@ Online rooms run on **Ably** (realtime WebSockets, free tier). The host's phone 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # Imposter + Mafia rules, word deck
+npm test           # Imposter, Mafia and board game rules, word deck
 npm run build      # runs validate-words first
 ```
 

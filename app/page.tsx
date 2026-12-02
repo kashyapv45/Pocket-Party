@@ -21,6 +21,13 @@ function GameCard({ name, suit, red, players, blurb, children }: { name: string;
   );
 }
 
+const BOARD_GAMES = [
+  { href: "/board/ludo", name: "Ludo", suit: "♥", red: true, players: "2–4 players", blurb: "Roll a 6 to break out, race your four tokens home and knock rivals back to start." },
+  { href: "/board/snakes", name: "Snakes & Ladders", suit: "♣", red: false, players: "2–6 players", blurb: "Climb the ladders, dodge the snakes. First to land exactly on 100 wins." },
+  { href: "/board/four", name: "Four in a Row", suit: "♦", red: true, players: "2 players", blurb: "Drop discs into the grid. Line up four across, down or diagonally to win." },
+  { href: "/board/checkers", name: "Checkers", suit: "♠", red: false, players: "2 players", blurb: "Jump your opponent's pieces, chain your captures and crown your kings." },
+];
+
 export default function PartyKit() {
   const router = useRouter();
   const [code, setCode] = useState("");
@@ -34,7 +41,8 @@ export default function PartyKit() {
         <h1 className="font-serif text-4xl font-black leading-none">Pocket Party</h1>
       </header>
 
-      <section aria-label="Games" className="grid gap-4 md:grid-cols-2">
+      <h2 className="-mb-2 font-mono text-xs font-bold uppercase tracking-[0.25em] text-ink/70">Party games</h2>
+      <section aria-label="Party games" className="grid gap-4 md:grid-cols-2">
         <GameCard name="Guess the Imposter" suit="♦" red players="3–16 players" blurb="Everyone gets the same secret word, except the imposter. Give clues and find the bluffer.">
           <Button onClick={() => router.push("/play")}>Pass &amp; Play</Button>
           <Button variant="secondary" onClick={() => host("imposter")}>Host online</Button>
@@ -42,6 +50,18 @@ export default function PartyKit() {
         <GameCard name="Mafia" suit="♠" players="4–16 players" blurb="Secret roles on every phone: Mafia, Doctor, Detective and the town. Talk, accuse, survive.">
           <Button onClick={() => host("mafia")}>Host online</Button>
         </GameCard>
+      </section>
+
+      <h2 className="-mb-2 font-mono text-xs font-bold uppercase tracking-[0.25em] text-ink/70">Board games</h2>
+      <section aria-label="Board games" className="grid gap-4 md:grid-cols-2">
+        {BOARD_GAMES.map((g) => (
+          <GameCard key={g.href} name={g.name} suit={g.suit} red={g.red} players={g.players} blurb={g.blurb}>
+            <Button onClick={() => router.push(g.href)}>Pass &amp; Play</Button>
+            <Button variant="secondary" disabled aria-label={`${g.name} online: coming soon`}>
+              Online · Coming soon
+            </Button>
+          </GameCard>
+        ))}
       </section>
 
       <Sleeve title="Got a room code?">
