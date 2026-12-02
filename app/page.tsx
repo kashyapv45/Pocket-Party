@@ -69,7 +69,10 @@ export default function PartyKit() {
       </Sleeve>
 
       <footer className="mt-auto text-center font-mono text-[11px] uppercase tracking-widest text-ink/60">
-        <Link href="/settings" className="underline">Settings</Link> · Free, no ads
+        <p>
+          <Link href="/settings" className="underline">Settings</Link> · Free, no ads
+        </p>
+        <p className="mt-2 normal-case tracking-normal">© 2026 LunarBloom Games. All rights reserved.</p>
       </footer>
     </main>
   );
