@@ -199,7 +199,7 @@ export default function RoomClient() {
           <button
             type="button"
             onClick={() => setEnding(true)}
-            className="fixed right-4 top-[max(1rem,env(safe-area-inset-top))] z-30 rounded-[var(--radius-sm)] border-[length:var(--bw)] border-edge bg-panel px-3 py-1.5 font-mono text-xs uppercase text-ink"
+            className="panel fixed right-4 top-[max(1rem,env(safe-area-inset-top))] z-30 rounded-[var(--radius-sm)] border-[length:var(--bw)] border-edge bg-panel px-3 py-1.5 font-mono text-xs uppercase text-ink"
           >
             Back to room
           </button>

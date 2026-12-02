@@ -8,7 +8,7 @@ export function Screen({ title, kicker, children, actions, corner }: { title: st
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pt-[max(1rem,env(safe-area-inset-top))]">
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">{kicker ?? "45 RPM · Side A"}</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/60">{kicker ?? "Game night"}</p>
           <h1 className="font-serif text-3xl font-black leading-none">{title}</h1>
         </div>
         {corner}
@@ -26,7 +26,7 @@ export function Screen({ title, kicker, children, actions, corner }: { title: st
 const BUTTON = {
   primary: "bg-amber text-on-accent shadow-[0_0_24px_rgb(var(--glow)/.25)]",
   secondary: "bg-well text-well-ink",
-  ghost: "brushed bg-panel text-ink",
+  ghost: "panel brushed bg-panel text-ink",
   teal: "bg-emerald text-on-accent",
 };
 
@@ -41,7 +41,7 @@ export function Button({ variant = "primary", className = "", ...p }: ButtonHTML
 
 export function Sleeve({ title, dark, children, className = "" }: { title?: string; dark?: boolean; children: ReactNode; className?: string }) {
   return (
-    <section className={`rounded-[var(--radius)] border-[length:var(--bw)] border-edge p-4 shadow-[var(--card-shadow)] ${dark ? "bg-well text-well-ink backdrop-blur-md" : "brushed bg-panel"} ${className}`}>
+    <section className={`rounded-[var(--radius)] border-[length:var(--bw)] border-edge p-4 shadow-[var(--card-shadow)] ${dark ? "bg-well text-well-ink" : "panel brushed bg-panel"} ${className}`}>
       {title && <h2 className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] opacity-70">{title}</h2>}
       {children}
     </section>
@@ -239,7 +239,7 @@ export function VinylReveal({
       <p className="font-mono text-xs uppercase tracking-widest text-ink/70">{held ? "Let go to hide" : "Press & hold your card"}</p>
       {/* What the word means (crew only), shown only while held so neighbours can't read it. */}
       {held && secret?.role === "crew" && secret.desc && (
-        <div className="w-full max-w-sm rounded-[var(--radius)] border-[length:var(--bw)] border-edge bg-panel p-3 text-left shadow-[var(--card-shadow)]">
+        <div className="panel w-full max-w-sm rounded-[var(--radius)] border-[length:var(--bw)] border-edge bg-panel p-3 text-left shadow-[var(--card-shadow)]">
           <p className="font-mono text-[10px] uppercase tracking-widest opacity-60">What is it?</p>
           <p className="text-sm leading-snug">{secret.desc}</p>
         </div>
@@ -248,7 +248,7 @@ export function VinylReveal({
   );
 }
 
-// Flip-clock countdown inside a vinyl groove progress ring; turns crimson for the last 5s.
+// Flip-clock countdown inside a progress ring; turns crimson for the last 5s.
 export function Timer({ endAt, total, caption, onExpire }: { endAt: number | null; total: number; caption?: string; onExpire?: () => void }) {
   const [now, setNow] = useState(() => Date.now());
   const fired = useRef<number | null>(null);
@@ -303,7 +303,7 @@ export function ConfirmSheet({ open, title, body, confirmLabel, onConfirm, onCan
   if (!open) return null;
   return (
     <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]" onClick={onCancel}>
-      <div className="w-full max-w-md space-y-3 rounded-[var(--radius)] border-[length:var(--bw)] border-edge bg-chassis p-4 shadow-[var(--card-shadow)]" onClick={(e) => e.stopPropagation()}>
+      <div className="w-full max-w-md space-y-3 rounded-[var(--radius)] border-[length:var(--bw)] border-edge bg-panel p-4 shadow-[var(--card-shadow)] panel" onClick={(e) => e.stopPropagation()}>
         <p className="font-serif text-xl font-bold">{title}</p>
         {body && <p className="text-sm opacity-80">{body}</p>}
         <Button onClick={onConfirm}>{confirmLabel}</Button>

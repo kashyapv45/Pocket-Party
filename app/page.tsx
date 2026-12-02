@@ -1,9 +1,25 @@
 "use client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { HeroObject } from "@/components/kit";
-import { Button, Screen, Sleeve } from "@/components/ui";
+import { Button, Sleeve } from "@/components/ui";
 import { cleanCode, formatCode, isValidCode } from "@/lib/roomCode";
+
+// A game on the table: a portrait card with corner suits, a blurb and its ways to play.
+function GameCard({ name, suit, red, players, blurb, children }: { name: string; suit: string; red?: boolean; players: string; blurb: string; children: ReactNode }) {
+  const tone = red ? "text-crimson" : "text-[#1d2433]";
+  return (
+    <article className="panel relative flex min-w-0 flex-col rounded-[var(--radius)] border-2 border-white bg-[linear-gradient(165deg,#fffdf7,#f3ebd9)] p-4 pt-10 shadow-[var(--card-shadow)]">
+      <span aria-hidden className={`absolute left-3 top-2.5 font-serif text-2xl font-black leading-none ${tone}`}>{suit}</span>
+      <span aria-hidden className={`absolute bottom-2.5 right-3 rotate-180 font-serif text-2xl font-black leading-none ${tone}`}>{suit}</span>
+      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] opacity-60">{players}</p>
+      <h2 className="font-serif text-2xl font-black leading-tight">{name}</h2>
+      <p className="mb-4 mt-1 text-sm opacity-80">{blurb}</p>
+      <div className="mt-auto grid gap-2 pb-6">{children}</div>
+    </article>
+  );
+}
 
 export default function PartyKit() {
   const router = useRouter();
@@ -11,25 +27,24 @@ export default function PartyKit() {
   const host = (game: "imposter" | "mafia") => router.push(`/room/new?create=${game}`);
 
   return (
-    <Screen title="Party Kit" kicker="Frosted Glass Edition">
-      <div className="flex justify-center py-1">
-        <HeroObject size={180} label={<span className="font-serif text-[9px] leading-[1.15] tracking-tight">PARTY<br />KIT</span>} />
-      </div>
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-5 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] md:max-w-3xl">
+      <header className="flex flex-col items-center pt-2 text-center">
+        <HeroObject size={150} label={<span className="font-serif text-[11px] font-black leading-[1.1]">PARTY<br />KIT</span>} />
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.3em] text-ink/70">Game night · on your phones</p>
+        <h1 className="font-serif text-4xl font-black leading-none">Party Kit</h1>
+      </header>
 
-      <Sleeve title="Guess the Imposter">
-        <p className="mb-3 text-sm">Everyone gets the same secret word except the imposter. Give one-word clues, then vote out the bluffer. 3–16 players.</p>
-        <div className="grid grid-cols-2 gap-2">
-          <Button variant="ghost" onClick={() => router.push("/play")}>Pass &amp; Play</Button>
-          <Button onClick={() => host("imposter")}>Host online</Button>
-        </div>
-      </Sleeve>
+      <section aria-label="Games" className="grid gap-4 md:grid-cols-2">
+        <GameCard name="Guess the Imposter" suit="♦" red players="3–16 players" blurb="Everyone gets the same secret word, except the imposter. Give clues and find the bluffer.">
+          <Button onClick={() => router.push("/play")}>Pass &amp; Play</Button>
+          <Button variant="secondary" onClick={() => host("imposter")}>Host online</Button>
+        </GameCard>
+        <GameCard name="Mafia" suit="♠" players="4–16 players" blurb="Secret roles on every phone: Mafia, Doctor, Detective and the town. Talk, accuse, survive.">
+          <Button onClick={() => host("mafia")}>Host online</Button>
+        </GameCard>
+      </section>
 
-      <Sleeve title="Mafia">
-        <p className="mb-3 text-sm">Secret roles, night kills, doctor saves and detective checks. The town talks and votes by day. Each player on their own phone. 4–16 players.</p>
-        <Button onClick={() => host("mafia")}>Host online</Button>
-      </Sleeve>
-
-      <Sleeve title="Join a room">
+      <Sleeve title="Got a room code?">
         <form
           className="flex gap-2"
           onSubmit={(e) => {
@@ -52,6 +67,10 @@ export default function PartyKit() {
         </form>
         {code.length === 8 && !isValidCode(code) && <p className="mt-2 text-sm text-crimson">Codes never use 0, O, 1, I or L.</p>}
       </Sleeve>
-    </Screen>
+
+      <footer className="mt-auto text-center font-mono text-[11px] uppercase tracking-widest text-ink/60">
+        <Link href="/settings" className="underline">Settings</Link> · Free, no ads
+      </footer>
+    </main>
   );
 }

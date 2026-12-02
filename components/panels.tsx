@@ -62,7 +62,7 @@ export function SettingsPanel({ settings, players, onChange }: { settings: Setti
 
 export function CratePicker({ selected, onChange, deck }: { selected: string[]; onChange: (ids: string[]) => void; deck: WordDeck }) {
   return (
-    <Sleeve title="Crate (pick categories)">
+    <Sleeve title="Decks (pick categories)">
       <ul className="space-y-2">
         {deck.categories.map((c) => {
           const on = selected.includes(c.id);

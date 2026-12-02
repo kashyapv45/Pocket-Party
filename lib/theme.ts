@@ -1,14 +1,14 @@
 "use client";
 import { useSyncExternalStore } from "react";
 
-// Single Frosted Glass UI kit. Palette/blur tokens live in app/globals.css under [data-theme="frost"]
-// and the signature object lives in components/kit.tsx.
+// Single Game Night UI kit. Palette tokens live in app/globals.css under [data-theme="table"]
+// and the signature object (a fanned hand of cards) lives in components/kit.tsx.
 export const THEMES = [
   {
-    id: "frost",
-    name: "Frosted Glass",
-    blurb: "Translucent glass cards, soft ambient blur, luminous edges",
-    swatch: ["#E8EFF9", "#A5B4FC", "#86EFAC", "#FDA4AF"],
+    id: "table",
+    name: "Game Night",
+    blurb: "Green felt table, card-stock panels, gold and card-red accents",
+    swatch: ["#0E3B2C", "#FBF6EA", "#E8B53E", "#C2283A"],
     noun: "card",
     shape: "square",
     deal: "Deal the cards",
@@ -19,7 +19,7 @@ export const THEMES = [
 export type ThemeId = (typeof THEMES)[number]["id"];
 export type Theme = (typeof THEMES)[number];
 export const THEME_KEY = "imposter:theme";
-const DEFAULT: ThemeId = "frost";
+const DEFAULT: ThemeId = "table";
 
 const listeners = new Set<() => void>();
 const current = (): ThemeId => DEFAULT;
@@ -41,5 +41,5 @@ export function useTheme(): [Theme, (id: ThemeId) => void] {
   return [THEMES[0] ?? THEMES.find((t) => t.id === id)!, setTheme];
 }
 
-// Runs in <head> before paint so the single frosted glass theme is always applied.
-export const themeBootScript = `try{document.documentElement.dataset.theme="frost";localStorage.setItem("${THEME_KEY}","frost")}catch(e){}`;
+// Runs in <head> before paint so the single Game Night theme is always applied.
+export const themeBootScript = `try{document.documentElement.dataset.theme="table";localStorage.setItem("${THEME_KEY}","table")}catch(e){}`;

@@ -200,7 +200,7 @@ export function GameView({ state, secret, me, isHost, act }: { state: GameState;
 
   if (state.phase === "lobby" || !round)
     return (
-      <Screen title="In the crate" kicker={state.roundNo ? `After round ${state.roundNo}` : "Waiting room"}>
+      <Screen title="At the table" kicker={state.roundNo ? `After round ${state.roundNo}` : "Waiting room"}>
         <Sleeve title={`Players (${state.players.length})`}>
           <PlayerList
             players={state.players}
@@ -209,7 +209,7 @@ export function GameView({ state, secret, me, isHost, act }: { state: GameState;
             onRename={state.settings.allowRename !== false ? (id, newName) => act({ type: "rename", id, name: newName }) : undefined}
           />
         </Sleeve>
-        <p className="text-center font-mono text-sm uppercase tracking-widest">Waiting for the host to drop the needle…</p>
+        <p className="text-center font-mono text-sm uppercase tracking-widest">Waiting for the host to deal…</p>
       </Screen>
     );
 
@@ -225,7 +225,7 @@ export function GameView({ state, secret, me, isHost, act }: { state: GameState;
   if (state.phase === "reveal")
     return (
       <Screen
-        title="Your record"
+        title="Your card"
         kicker={`${state.revealed.length} / ${round.order.length} have looked`}
         actions={
           isHost &&
@@ -293,7 +293,7 @@ export function GameView({ state, secret, me, isHost, act }: { state: GameState;
           </ol>
         </Sleeve>
         <details>
-          <summary className="cursor-pointer font-mono text-xs uppercase">Peek at my record again</summary>
+          <summary className="cursor-pointer font-mono text-xs uppercase">Peek at my card again</summary>
           <div className="pt-3">
             <VinylReveal secret={secret} color={color} />
           </div>
